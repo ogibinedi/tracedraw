@@ -55,10 +55,12 @@ parallel, or Small back when they have a vanishing point.
   the turn and the view only move and scale the outline); its walls are
   drawn face by face, and the near cap of a bevelled body is the
   outline drawn in, kept as flattened.
-- Surfaces are drawn farthest first: along the offset for parallel
-  bodies, by distance from the vanishing point for the others (nearer
-  is farther for Small back and Big front, the other way for Big back
-  and Small front).
+- Surfaces are drawn farthest first: against the offset for Back
+  parallel and along it for Front parallel, farther from the vanishing
+  point first for Small back and Big front, and nearer first for Big
+  back and Small front. Where two filled surfaces overlap on the page,
+  their order follows their depth at the overlap so a farther side stays
+  behind a nearer one.
 - A back body draws its copy first (the far face, in the darkest
   colour), then the surfaces, then the object: behind a filled object
   the far face is hidden, through an object without a fill or with open
@@ -200,6 +202,8 @@ The panel shows these under the other controls; the bar has them in its
 - `extrude::tests::front_and_vanishing_bodies`
 - `extrude::tests::every_subpath_extrudes_and_holes_show_their_far_walls`
 - `extrude::tests::a_curved_side_is_one_outlined_surface`
+- `extrude::tests::overlapping_sides_draw_farther_before_nearer`
+- `extrude::tests::a_non_wrapping_piece_does_not_wrap_around_the_outline`
 - `extrude::tests::odd_values_give_no_faces`
 - `live::warped_extrusion_tests::an_envelope_on_an_extruded_object_bends_its_body`
 - `extrude::tests::area_fill_reaches_the_side_of_a_back_cylinder`
@@ -218,6 +222,7 @@ The panel shows these under the other controls; the bar has them in its
 - `extrude3d::tests::broken_values_never_panic`
 - `extrude3d::tests::a_turned_body_stays_by_the_object_with_the_vanishing_point_near`
 - `extrude3d::tests::a_turned_parallel_body_keeps_every_corner_in_its_reach`
+- `extrude3d::tests::unturned_vanishing_outlines_stay_behind_nearer_walls`
 - Given a 20 mm square, Back parallel, offset (10, 10), then the far
   face is the square at (10, 10) and only the top and right faces show,
   the top one lighter with the light from the top left.
